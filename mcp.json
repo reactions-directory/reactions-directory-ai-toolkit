@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "reactions-directory": {
+      "type": "streamable-http",
+      "url": "https://www.reactions.directory/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://www.reactions.directory/oauth/authorize",
+            "tokenUrl": "https://www.reactions.directory/oauth/token",
+            "client": {
+              "mode": "cimd"
+            },
+            "resource": "https://www.reactions.directory/mcp",
+            "baseScopes": [
+              "library:read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

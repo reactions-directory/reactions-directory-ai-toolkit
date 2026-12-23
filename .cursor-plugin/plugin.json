@@ -1,0 +1,46 @@
+{
+  "name": "reactions-directory",
+  "displayName": "reactions.directory",
+  "version": "1.0.0",
+  "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server.",
+  "author": {
+    "name": "reactions.directory",
+    "email": "support@reactions.directory"
+  },
+  "homepage": "https://www.reactions.directory/agents/",
+  "repository": "https://github.com/reactions-directory/reactions-directory-ai-toolkit",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "category": "productivity",
+  "keywords": [
+    "reactions-directory",
+    "reaction-clips",
+    "ugc",
+    "video",
+    "ads",
+    "hooks",
+    "creative-testing",
+    "mcp"
+  ],
+  "tags": [
+    "reactions-directory",
+    "reaction-clips",
+    "ugc",
+    "video",
+    "ads",
+    "hooks",
+    "creative-testing",
+    "mcp"
+  ],
+  "skills": [
+    "./skills/using-reactions-directory",
+    "./skills/find-clip-for-hook",
+    "./skills/build-shortlist",
+    "./skills/three-face-ad-test",
+    "./skills/reaction-plus-demo-ad",
+    "./skills/check-clip-licence",
+    "./skills/check-plan-and-usage",
+    "./skills/download-clips"
+  ],
+  "mcpServers": "./.mcp.json"
+}

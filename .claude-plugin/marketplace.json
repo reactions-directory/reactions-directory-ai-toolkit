@@ -1,0 +1,36 @@
+{
+  "name": "reactions-directory-ai-toolkit",
+  "description": "The reactions.directory AI toolkit: remote MCP server and skills for finding reaction clips",
+  "owner": {
+    "name": "reactions.directory",
+    "email": "support@reactions.directory",
+    "url": "https://www.reactions.directory"
+  },
+  "plugins": [
+    {
+      "name": "reactions-directory",
+      "version": "1.0.0",
+      "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server.",
+      "author": {
+        "name": "reactions.directory",
+        "email": "support@reactions.directory",
+        "url": "https://www.reactions.directory"
+      },
+      "homepage": "https://www.reactions.directory/agents/",
+      "repository": "https://github.com/reactions-directory/reactions-directory-ai-toolkit",
+      "license": "MIT",
+      "category": "integrations",
+      "tags": [
+        "reactions-directory",
+        "reaction-clips",
+        "ugc",
+        "video",
+        "ads",
+        "hooks",
+        "creative-testing",
+        "mcp"
+      ],
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+name: Validate plugin
+
+# One check for every app's manifest. It lives here and not in a script because the plugin itself holds only text,
+# JSON and images. Nothing is downloaded or installed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Manifests, skills, wording and files
+        shell: bash
+        run: |
+          node <<'JS'
+          const fs = require('fs'), crypto = require('crypto'), cp = require('child_process');
+          const errors = [], err = (m) => errors.push(m);
+          const read = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { err(p + ': ' + e.message); return {}; } };
+          const need = (p, why) => { if (!p || !fs.existsSync(p)) err(why + ': ' + p + ' is missing'); };
+          const files = cp.execSync('git ls-files -co --exclude-standard', { encoding: 'utf8' }).split('\n').filter((f) => f && fs.existsSync(f));
+
+          const URL_ = 'https://www.reactions.directory/mcp', NAME = 'reactions-directory';
+          const TOOLS = ['get_account', 'list_facets', 'search_clips', 'get_clip', 'preview_clip', 'get_download_links', 'list_bundles', 'get_bundle_link'];
+          const root = read('plugin.json'), claude = read('.claude-plugin/plugin.json'), cursor = read('.cursor-plugin/plugin.json'), anti = read('.antigravity-plugin/plugin.json');
+          const gemini = read('gemini-extension.json'), claudeM = read('.claude-plugin/marketplace.json'), cursorM = read('.cursor-plugin/marketplace.json');
+          read('glama.json');
+
+          // versions and names agree
+          const versions = { root: root.version, claude: claude.version, claudeMarketplace: claudeM.plugins?.[0]?.version, cursor: cursor.version, cursorMarketplace: cursorM.metadata?.version, antigravity: anti.version, gemini: gemini.version };
+          if (new Set(Object.values(versions)).size !== 1 || !/^\d+\.\d+\.\d+$/.test(root.version || '')) err('versions differ: ' + JSON.stringify(versions));
+          if (!fs.readFileSync('CHANGELOG.md', 'utf8').includes('## ' + root.version + ' ')) err('CHANGELOG.md has no entry for ' + root.version);
+          for (const [k, m] of Object.entries({ root, claude, cursor, anti, gemini })) if (m.name !== NAME) err(k + ': name is ' + m.name);
+
+          // every app connects to the hosted server and signs in with OAuth: no keys, headers or commands
+          const servers = { 'mcp.json': [read('mcp.json'), 'url', 'streamable-http'], '.mcp.json': [read('.mcp.json'), 'url', 'http'], 'mcp_config.json': [read('mcp_config.json'), 'serverUrl'], 'gemini-extension.json': [gemini, 'httpUrl'] };
+          for (const [f, [m, key, type]] of Object.entries(servers)) {
+            const all = Object.entries(m.mcpServers || {});
+            if (all.length !== 1 || all[0][0] !== NAME) { err(f + ': expected one server called ' + NAME); continue; }
+            const s = all[0][1];
+            if (s[key] !== URL_) err(f + ': ' + key + ' must be ' + URL_);
+            if (s.type !== type) err(f + ': type is ' + s.type);
+            const extra = Object.keys(s).filter((k) => ![key, 'type', 'extensions'].includes(k));
+            if (extra.length) err(f + ': unexpected ' + extra.join(', '));
+          }
+          const auth = read('mcp.json').mcpServers?.[NAME]?.extensions?.['com.openai']?.auth || {};
+          if (auth.type !== 'oauth' || !auth.authorizationUrl || !auth.tokenUrl || !auth.client?.mode) err('mcp.json: OpenAI auth settings are incomplete');
+
+          // OpenAI listing limits
+          const oa = root.extensions?.['com.openai'] || {}, ui = oa.interface || {}, tc = oa.review?.test_cases || {};
+          const limit = { displayName: 30, shortDescription: 30, longDescription: 4000, developerName: 80 };
+          for (const [k, n] of Object.entries(limit)) if (!ui[k] || ui[k].length > n) err('plugin.json: ' + k + ' must have 1 to ' + n + ' characters');
+          for (const k of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) if (!/^https:\/\/www\.reactions\.directory\//.test(ui[k] || '')) err('plugin.json: ' + k);
+          if (!(ui.defaultPrompt?.length <= 3) || ui.defaultPrompt.some((p) => p.length > 128)) err('plugin.json: at most three starter prompts of 128 characters');
+          if (tc.positive?.length !== 5 || tc.negative?.length !== 3) err('plugin.json: needs five positive and three negative test cases');
+          for (const c of tc.positive || []) for (const t of (c.tools_triggered || '').split(', ')) if (!TOOLS.includes(t)) err('test case "' + c.description + '": no tool ' + t);
+          if (/test_credentials|reviewer_instructions|password/i.test(JSON.stringify(root))) err('plugin.json: reviewer access never goes in the package');
+          for (const p of [ui.logo, ui.composerIcon, oa.onboardingSkill, cursor.logo, anti.logo, cursor.mcpServers, 'assets/icon.png', '.claude-plugin/icon.png', 'LICENSE', 'README.md']) need(p, 'referenced file');
+          for (const [f, px] of [['assets/logo.png', 512], ['assets/logo-400.png', 400], ['.claude-plugin/icon.png', 512]]) { need(f, 'icon'); if (!fs.existsSync(f)) continue; const b = fs.readFileSync(f); if (b.readUInt32BE(16) !== px || b.readUInt32BE(20) !== px) err(f + ' is not ' + px + ' px square'); }
+
+          // skills
+          const dirs = fs.readdirSync('skills', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+          const listed = (cursor.skills || []).map((s) => s.replace(/^\.\/skills\//, '')), index = fs.readFileSync('skills/README.md', 'utf8');
+          for (const d of new Set([...dirs, ...listed])) {
+            const f = 'skills/' + d + '/SKILL.md';
+            if (!fs.existsSync(f)) { err(f + ' is missing'); continue; }
+            if (!listed.includes(d)) err('.cursor-plugin/plugin.json does not list ' + d);
+            if (!index.includes('(' + d + '/SKILL.md)')) err('skills/README.md does not list ' + d);
+            const s = fs.readFileSync(f, 'utf8'), fm = /^---\nname: (.+)\ndescription: (.+)\n---\n/.exec(s);
+            if (!fm) { err(f + ': front matter must be a name and a one-line description'); continue; }
+            if (fm[1] !== d) err(f + ': name is ' + fm[1]);
+            if (!/\bUse when\b/.test(fm[2]) || fm[2].length > 1024) err(f + ': description needs "Use when" and at most 1024 characters');
+            for (const m of s.matchAll(/\b(?:get|list|search|preview|create|delete|update|download)_[a-z_]+\b/g)) if (!TOOLS.includes(m[0])) err(f + ': there is no tool ' + m[0]);
+          }
+          const readme = fs.readFileSync('README.md', 'utf8');
+          for (const t of TOOLS) if (!readme.includes('| `' + t + '` |')) err('README.md does not list ' + t);
+
+          // wording, names and secrets. Names that must not appear are kept as hashes, so this file does not spell them out.
+          const BANNED = new Set(['590c16076ccdbb6e39aaf0c1c84998823bcdb6391fa534e941cbbb4f40c4a253', '8b3e10dc0c149e766a6efb6a8d8e2f18381cd0599bfc383168d18c0cce81988b']);
+          const SECRET = /\b(?:rdk|rda|rdr|rdc)_[\w-]{16,}|\bsk-[\w-]{20,}|\bgh[pousr]_\w{20,}|whsec_|BEGIN [A-Z ]*PRIVATE KEY|Bearer [\w-]{20,}/;
+          for (const f of files) {
+            if (/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)/.test(f)) err('system file: ' + f);
+            if (!/\.(md|json|ya?ml|png)$|(^|\/)(LICENSE|\.gitignore)$/.test(f)) err('only text, JSON, YAML and PNG files belong here: ' + f);
+            if (fs.lstatSync(f).isSymbolicLink()) err('symbolic link: ' + f);
+            if (/\.png$/.test(f)) continue;
+            const s = fs.readFileSync(f, 'utf8');
+            if (SECRET.test(s) && !f.startsWith('.github/')) err(f + ': looks like a secret');
+            const w = (f + ' ' + s).toLowerCase().match(/[a-z0-9]+/g) || [];
+            for (let i = 0; i < w.length; i++) for (let n = 1, j = ''; n <= 3 && i + n <= w.length; n++) { j += w[i + n - 1]; if (BANNED.has(crypto.createHash('sha256').update(j).digest('hex'))) err(f + ': contains a name that must not be here'); }
+            if (/\.json$/.test(f) || f === 'README.md') { const m = /[$€£]\s?\d|\bupgrade\b|\bsubscribe\b|\bpricing\b|\bdiscount\b|\bfree trial\b/i.exec(s); if (m) err(f + ': sales wording "' + m[0] + '"'); }
+          }
+
+          if (errors.length) { for (const e of new Set(errors)) console.error('ERROR ' + e); process.exit(1); }
+          console.log('OK: version ' + root.version + ', ' + dirs.length + ' skills, ' + files.length + ' files');
+          JS

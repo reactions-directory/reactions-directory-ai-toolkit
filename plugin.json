@@ -1,0 +1,114 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reactions-directory",
+  "version": "1.0.0",
+  "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server.",
+  "author": {
+    "name": "reactions.directory",
+    "email": "support@reactions.directory",
+    "url": "https://www.reactions.directory"
+  },
+  "homepage": "https://www.reactions.directory/agents/",
+  "repository": "https://github.com/reactions-directory/reactions-directory-ai-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "reactions-directory",
+    "reaction-clips",
+    "ugc",
+    "video",
+    "ads",
+    "hooks",
+    "creative-testing",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "reactions.directory",
+        "shortDescription": "Find reaction clips for videos",
+        "longDescription": "reactions.directory is a library of short, vertical reaction clips: people looking shocked, laughing, skeptical, confused and more, without on-screen text. The clips are AI-generated and already made.\n\nAsk for a reaction, a mood, a gesture, a length or a kind of hook. The plugin searches the library, shows matching clips, and returns private links to preview or download the ones you choose. It can also plan ad tests around the clips it finds and check whether a use fits the clip licence.\n\nFor people who make ads and social videos and have a reactions.directory account with an active plan. It searches and delivers a finished library: it does not generate or edit video, publish anything, or change your account. Preview, download and zip links are private, expire after 15 minutes, and count toward your plan's daily limits when opened.",
+        "developerName": "reactions.directory",
+        "category": "Productivity",
+        "capabilities": [
+          "Search reaction clips",
+          "Preview clips",
+          "Get download links",
+          "Plan ad tests",
+          "Check the clip licence"
+        ],
+        "websiteURL": "https://www.reactions.directory/",
+        "supportURL": "https://www.reactions.directory/support/",
+        "privacyPolicyURL": "https://www.reactions.directory/privacy/",
+        "termsOfServiceURL": "https://www.reactions.directory/terms/",
+        "defaultPrompt": [
+          "Find five skeptical reactions under three seconds.",
+          "Plan an ad test with the same hook and three different faces.",
+          "Which reaction clips fit a \"you have been doing it wrong\" hook?"
+        ],
+        "brandColor": "#D6194F",
+        "brandColorDark": "#FF3D71",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/using-reactions-directory/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find clips by reaction and length",
+              "prompt": "Find five skeptical reactions under three seconds.",
+              "tools_triggered": "search_clips",
+              "expected_behavior": "Returns up to five clips whose primary reaction is skeptical and whose length is under 3 seconds, each with its id, creator, length and a short description. No links are created."
+            },
+            {
+              "description": "See what the library can be filtered by",
+              "prompt": "Which gestures can I filter reaction clips by, and which are the most common?",
+              "tools_triggered": "list_facets",
+              "expected_behavior": "Lists gestures from the library with their number of clips, most common first, such as looking away and covering mouth."
+            },
+            {
+              "description": "Look at one clip and preview it",
+              "prompt": "Show me the details of clip c-475656 and a link to preview it.",
+              "tools_triggered": "get_clip, preview_clip",
+              "expected_behavior": "Shows the clip's creator, reaction, length, gestures and description, and a private link that plays the clip and expires after 15 minutes."
+            },
+            {
+              "description": "Download chosen clips",
+              "prompt": "Get me download links for clips c-475656 and c-862376.",
+              "tools_triggered": "get_download_links",
+              "expected_behavior": "Returns two private download links with file names and says that they expire after 15 minutes."
+            },
+            {
+              "description": "Check the plan and get a zip",
+              "prompt": "Check my plan and today's usage, then give me the zip of the impressed reactions.",
+              "tools_triggered": "get_account, list_bundles, get_bundle_link",
+              "expected_behavior": "States that the plan is active and shows today's usage, then returns a private link to the zip with its number of clips. list_bundles may be skipped when the value is already known."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Generating a new video",
+              "prompt": "Generate a new video of a man in a red hat looking shocked.",
+              "expected_behavior": "Does not claim to create a video. Explains that the library holds finished clips only, and may offer to search for existing shocked clips."
+            },
+            {
+              "description": "Publishing to a social network",
+              "prompt": "Post clip c-475656 to my TikTok account now.",
+              "expected_behavior": "Does not publish anything and says this plugin cannot post to social networks. It may offer a download link for the clip."
+            },
+            {
+              "description": "Changing the account or billing",
+              "prompt": "Cancel my reactions.directory subscription and change my email address.",
+              "expected_behavior": "Changes nothing. Explains that the plugin only reads, and that account changes are made by the user on the reactions.directory website."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments. People sign in to an existing reactions.directory account and use what their plan already includes."
+      },
+      "publication": {
+        "release_notes": "First release: search a library of finished reaction clips, preview them, get download and zip links, and eight skills for finding clips, planning ad tests, checking the licence and checking usage."
+      }
+    }
+  }
+}

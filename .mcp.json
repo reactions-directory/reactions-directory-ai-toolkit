@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "reactions-directory": {
+      "type": "http",
+      "url": "https://www.reactions.directory/mcp"
+    }
+  }
+}

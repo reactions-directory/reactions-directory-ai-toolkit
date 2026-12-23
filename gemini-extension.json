@@ -1,0 +1,10 @@
+{
+  "name": "reactions-directory",
+  "version": "1.0.0",
+  "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server.",
+  "mcpServers": {
+    "reactions-directory": {
+      "httpUrl": "https://www.reactions.directory/mcp"
+    }
+  }
+}
