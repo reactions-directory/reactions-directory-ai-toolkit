@@ -8,7 +8,8 @@
     "email": "support@reactions.directory",
     "url": "https://www.reactions.directory"
   },
-  "homepage": "https://www.reactions.directory/agents/",
+  "homepage": "https://www.reactions.directory/",
+  "documentationUrl": "https://www.reactions.directory/agents/",
   "privacyPolicyUrl": "https://www.reactions.directory/privacy/",
   "termsOfServiceUrl": "https://www.reactions.directory/terms/",
   "supportUrl": "https://www.reactions.directory/support/",

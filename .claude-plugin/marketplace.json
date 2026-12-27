@@ -16,7 +16,7 @@
         "email": "support@reactions.directory",
         "url": "https://www.reactions.directory"
       },
-      "homepage": "https://www.reactions.directory/agents/",
+      "homepage": "https://www.reactions.directory/",
       "repository": "https://github.com/reactions-directory/reactions-directory-ai-toolkit",
       "license": "MIT",
       "category": "integrations",
