@@ -40,7 +40,7 @@ jobs:
           if (!fs.readFileSync('CHANGELOG.md', 'utf8').includes('## ' + root.version + ' ')) err('CHANGELOG.md has no entry for ' + root.version);
           for (const [k, m] of Object.entries({ root, claude, cursor, anti, gemini })) if (m.name !== NAME) err(k + ': name is ' + m.name);
 
-          // every app connects to the hosted server and signs in with OAuth: no keys, headers or commands
+          // every app connects to the hosted server and signs in with OAuth: no keys, headers, commands or per-app auth settings (Claude's directory refuses those)
           const servers = { 'mcp.json': [read('mcp.json'), 'url', 'streamable-http'], '.mcp.json': [read('.mcp.json'), 'url', 'http'], 'mcp_config.json': [read('mcp_config.json'), 'serverUrl'], 'gemini-extension.json': [gemini, 'httpUrl'] };
           for (const [f, [m, key, type]] of Object.entries(servers)) {
             const all = Object.entries(m.mcpServers || {});
@@ -48,11 +48,9 @@ jobs:
             const s = all[0][1];
             if (s[key] !== URL_) err(f + ': ' + key + ' must be ' + URL_);
             if (s.type !== type) err(f + ': type is ' + s.type);
-            const extra = Object.keys(s).filter((k) => ![key, 'type', 'extensions'].includes(k));
+            const extra = Object.keys(s).filter((k) => ![key, 'type'].includes(k));
             if (extra.length) err(f + ': unexpected ' + extra.join(', '));
           }
-          const auth = read('mcp.json').mcpServers?.[NAME]?.extensions?.['com.openai']?.auth || {};
-          if (auth.type !== 'oauth' || !auth.authorizationUrl || !auth.tokenUrl || !auth.client?.mode) err('mcp.json: OpenAI auth settings are incomplete');
 
           // OpenAI listing limits
           const oa = root.extensions?.['com.openai'] || {}, ui = oa.interface || {}, tc = oa.review?.test_cases || {};
