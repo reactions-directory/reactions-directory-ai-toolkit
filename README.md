@@ -152,6 +152,8 @@ Preview, download and zip links are private to your account and expire after 15 
 
 ## Help and policies
 
+Reactions Directory is published by Browse (SMC-Private) Limited.
+
 - Support: [reactions.directory/support](https://www.reactions.directory/support/) or support@reactions.directory
 - Setup guide: [reactions.directory/agents](https://www.reactions.directory/agents/)
 - [Privacy policy](https://www.reactions.directory/privacy/)

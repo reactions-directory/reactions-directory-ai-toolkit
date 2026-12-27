@@ -1,12 +1,12 @@
 {
   "name": "reactions-directory-ai-toolkit",
   "owner": {
-    "name": "Reactions Directory",
+    "name": "Browse (SMC-Private) Limited",
     "email": "support@reactions.directory"
   },
   "metadata": {
     "description": "The Reactions Directory plugin: UGC-style reaction clips for Facebook ads, Instagram Reels, TikTok and YouTube Shorts",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {

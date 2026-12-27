@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-27)
+
+- The publisher is named: Browse (SMC-Private) Limited.
+
 ## 1.1.0 (2026-12-27)
 
 - The display name is now Reactions Directory. The plugin id stays
