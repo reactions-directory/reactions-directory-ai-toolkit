@@ -1,12 +1,13 @@
 ---
 name: using-reactions-directory
-description: Reference for the reactions.directory clip library and its eight tools. Use when the user mentions reactions.directory, wants a ready-made reaction clip, or a search, preview, download or zip from the library does not go as expected.
+description: Reference for the Reactions Directory library of UGC-style reaction clips and its eight tools. Use when the user mentions reactions.directory, wants ready-made reaction videos or UGC b-roll for Facebook ads, Instagram Reels, TikTok or YouTube Shorts, or a search, preview, download or zip does not go as expected.
 ---
 
-# Using reactions.directory
+# Using Reactions Directory
 
-reactions.directory is a library of short reaction clips: vertical 9:16 video of
-one person reacting, without on-screen text, mostly 1 to 10 seconds and mostly
+Reactions Directory (reactions.directory) is a library of short, UGC-style
+reaction clips for Facebook ads, Instagram Reels, TikTok and Shorts: vertical 9:16 video of one
+person reacting, without on-screen text, mostly 1 to 10 seconds and mostly
 silent. The clips are AI-generated and already made. The tools find and deliver
 them. They do not generate, edit or publish video.
 

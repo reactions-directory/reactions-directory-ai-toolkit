@@ -1,14 +1,14 @@
-# reactions.directory AI toolkit
+# Reactions Directory AI toolkit
 
-Find ready-made reaction clips from inside your AI app. Ask for "a skeptical face under three seconds" and get matching clips from [reactions.directory](https://www.reactions.directory), with private links to preview and download the ones you choose.
+Find ready-made, UGC-style reaction clips for Facebook ads, Instagram Reels, TikTok and YouTube Shorts from inside your AI app. Ask for "a skeptical face under three seconds" and get matching clips from [reactions.directory](https://www.reactions.directory), with private links to preview and download the ones you choose.
 
-The clips are short, vertical (9:16) videos of one person reacting, without on-screen text, for ads and social videos. They are AI-generated and already made. This toolkit searches and delivers that library. It does not generate, edit or publish video.
+The clips are short, vertical (9:16) videos of one person reacting, without on-screen text, for UGC ads, video hooks, Reels, TikToks, Shorts and slideshows. They are AI-generated and already made. This toolkit searches and delivers that library. It does not generate, edit or publish video.
 
 ## What you get
 
 - **A hosted MCP server** at `https://www.reactions.directory/mcp`, with sign-in through your browser (OAuth). There is nothing to install and no key to copy.
 - **Eight tools**, all of which only read.
-- **[Eight skills](skills/README.md)** for matching a clip to a hook, building a shortlist, planning ad tests, checking the licence and downloading.
+- **[Nine skills](skills/README.md)** for matching a clip to a hook, building a shortlist, testing UGC ads with different faces, planning a TikTok slideshow, checking the licence and downloading.
 
 | Tool | What it does |
 |---|---|
@@ -67,7 +67,7 @@ codex mcp add reactions-directory --url https://www.reactions.directory/mcp
 codex mcp login reactions-directory
 ```
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 Put this in `~/.cursor/mcp.json`, or in `.cursor/mcp.json` in a project, then choose **Connect** next to the server in the MCP settings:
 
@@ -115,7 +115,8 @@ Then type `/mcp auth reactions-directory`.
 
 - "Find five skeptical reactions under three seconds."
 - "Which clips fit the hook 'You have been doing it wrong'? Give me three different faces."
-- "Plan an ad test with one hook and three faces, then get me the files."
+- "Plan a UGC ad test with one hook and three faces, then get me the files."
+- "Plan a six-slide TikTok slideshow with a shocked face on the first slide."
 - "Can I use these clips in an ad for a client?"
 - "How many downloads do I have left today?"
 

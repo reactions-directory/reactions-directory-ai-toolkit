@@ -1,18 +1,18 @@
 {
   "name": "reactions-directory-ai-toolkit",
   "owner": {
-    "name": "reactions.directory",
+    "name": "Reactions Directory",
     "email": "support@reactions.directory"
   },
   "metadata": {
-    "description": "The reactions.directory plugin: search and download ready-made reaction clips",
-    "version": "1.0.0"
+    "description": "The Reactions Directory plugin: UGC-style reaction clips for Facebook ads, Instagram Reels, TikTok and YouTube Shorts",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "reactions-directory",
       "source": "./",
-      "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server."
+      "description": "Search a library of ready-made, AI-generated UGC-style reaction clips for Facebook ads, Instagram Reels, TikTok and YouTube Shorts, and get preview and download links, through the Reactions Directory remote MCP server."
     }
   ]
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (2026-12-27)
+
+- The display name is now Reactions Directory. The plugin id stays
+  `reactions-directory`.
+- New skill: `tiktok-slideshow`, for photo-mode slideshows and carousels.
+- Descriptions say what the clips are for: UGC-style ads, Facebook ads,
+  Instagram Reels, TikTok and YouTube Shorts.
+- ChatGPT listing: the Creativity category, and a shorter note on signing in.
+
 ## 1.0.0 (2026-12-23)
 
 - First release: the hosted reactions.directory MCP server with OAuth sign-in,

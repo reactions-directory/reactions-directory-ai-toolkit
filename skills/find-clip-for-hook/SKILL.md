@@ -1,6 +1,6 @@
 ---
 name: find-clip-for-hook
-description: Match a hook line or opening idea to reaction clips from reactions.directory. Use when the user has a hook, headline, script opening or video idea and wants a face that fits it.
+description: Match a hook line to UGC-style reaction clips from Reactions Directory. Use when the user has a hook, headline, script opening or idea for a UGC ad, Facebook ad, Instagram Reel, TikTok or Short and wants a shocked, skeptical, laughing or other face for the first seconds.
 ---
 
 # Find a clip for a hook

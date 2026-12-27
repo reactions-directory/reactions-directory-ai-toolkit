@@ -1,10 +1,10 @@
 {
   "name": "reactions-directory",
-  "displayName": "reactions.directory",
-  "version": "1.0.0",
-  "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server.",
+  "displayName": "Reactions Directory",
+  "version": "1.1.0",
+  "description": "Search a library of ready-made, AI-generated UGC-style reaction clips for Facebook ads, Instagram Reels, TikTok and YouTube Shorts, and get preview and download links, through the Reactions Directory remote MCP server.",
   "author": {
-    "name": "reactions.directory",
+    "name": "Reactions Directory",
     "email": "support@reactions.directory",
     "url": "https://www.reactions.directory"
   },
@@ -15,13 +15,22 @@
   "repository": "https://github.com/reactions-directory/reactions-directory-ai-toolkit",
   "license": "MIT",
   "keywords": [
-    "reactions-directory",
-    "reaction-clips",
     "ugc",
-    "video",
-    "ads",
+    "ugc-ads",
+    "reaction-clips",
+    "reaction-video",
+    "video-ads",
+    "ad-creative",
     "hooks",
+    "facebook-ads",
+    "instagram-ads",
+    "tiktok",
+    "tiktok-slideshow",
+    "instagram-reels",
+    "youtube-shorts",
+    "b-roll",
     "creative-testing",
+    "reactions-directory",
     "mcp"
   ]
 }

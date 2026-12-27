@@ -1,6 +1,6 @@
 ---
 name: build-shortlist
-description: Turn a brief into a varied shortlist of reactions.directory clips for the user to choose from. Use when the user wants options, a mood board, a set of reactions for a video, or several clips for a team or client to review.
+description: Turn a creative brief into a varied shortlist of UGC-style reaction clips from Reactions Directory. Use when the user wants options, a mood board or a set of reactions for UGC ads, Facebook ads, Instagram Reels, TikToks or Shorts, or clips for a team or client to choose from.
 ---
 
 # Build a shortlist

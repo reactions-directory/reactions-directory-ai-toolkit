@@ -1,6 +1,6 @@
 ---
 name: check-clip-licence
-description: Check whether a planned use of reactions.directory clips fits the clip licence. Use when the user asks if they may use a clip in an ad, for a client, on a site, in a template or for AI training, or what happens to clips after a plan ends.
+description: Check whether a planned use of Reactions Directory clips fits the clip licence. Use when the user asks if they may use a reaction clip in a Facebook ad, UGC ad, Instagram Reel, TikTok, client project, website, template or AI training, or what happens to clips after a plan ends.
 ---
 
 # Check a use against the licence

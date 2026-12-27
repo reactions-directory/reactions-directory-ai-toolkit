@@ -1,6 +1,6 @@
 ---
 name: download-clips
-description: Download reactions.directory clips the user has chosen, or a set by reaction, creator or format, as single files or zips. Use when the user says download, save, export, get the files, or asks for all clips of a kind.
+description: Download UGC-style reaction clips the user has chosen from Reactions Directory, or a set by reaction, creator or format, as vertical MP4 files or zips. Use when the user says download, save, export or get the files for a Facebook ad, Instagram Reel, TikTok or Short, or asks for all clips of a kind.
 ---
 
 # Download clips

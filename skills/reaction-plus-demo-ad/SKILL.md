@@ -1,6 +1,6 @@
 ---
 name: reaction-plus-demo-ad
-description: Plan a short vertical ad that opens on a reactions.directory clip and cuts to the user's own product footage. Use when the user has a screen recording, product shot or demo and wants a reaction to open it, or asks for a storyboard, split screen or cutaway.
+description: Plan a short vertical UGC-style ad that opens on a Reactions Directory clip and cuts to the user's own product footage. Use when the user has an app recording, product shot or demo and wants a reaction hook, storyboard, split screen or cutaway for a Facebook ad, Instagram Reel, TikTok or Short.
 ---
 
 # Reaction plus demo

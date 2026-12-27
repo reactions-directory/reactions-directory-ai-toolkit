@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reactions-directory",
-  "version": "1.0.0",
-  "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server.",
+  "version": "1.1.0",
+  "description": "Search a library of ready-made, AI-generated UGC-style reaction clips for Facebook ads, Instagram Reels, TikTok and YouTube Shorts, and get preview and download links, through the Reactions Directory remote MCP server.",
   "author": {
-    "name": "reactions.directory",
+    "name": "Reactions Directory",
     "email": "support@reactions.directory",
     "url": "https://www.reactions.directory"
   },
@@ -12,28 +12,38 @@
   "repository": "https://github.com/reactions-directory/reactions-directory-ai-toolkit",
   "license": "MIT",
   "keywords": [
-    "reactions-directory",
-    "reaction-clips",
     "ugc",
-    "video",
-    "ads",
+    "ugc-ads",
+    "reaction-clips",
+    "reaction-video",
+    "video-ads",
+    "ad-creative",
     "hooks",
+    "facebook-ads",
+    "instagram-ads",
+    "tiktok",
+    "tiktok-slideshow",
+    "instagram-reels",
+    "youtube-shorts",
+    "b-roll",
     "creative-testing",
+    "reactions-directory",
     "mcp"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "reactions.directory",
-        "shortDescription": "Find reaction clips for videos",
-        "longDescription": "reactions.directory is a library of short, vertical reaction clips: people looking shocked, laughing, skeptical, confused and more, without on-screen text. The clips are AI-generated and already made.\n\nAsk for a reaction, a mood, a gesture, a length or a kind of hook. The plugin searches the library, shows matching clips, and returns private links to preview or download the ones you choose. It can also plan ad tests around the clips it finds and check whether a use fits the clip licence.\n\nFor people who make ads and social videos and have a reactions.directory account with an active plan. It searches and delivers a finished library: it does not generate or edit video, publish anything, or change your account. Preview, download and zip links are private, expire after 15 minutes, and count toward your plan's daily limits when opened.",
-        "developerName": "reactions.directory",
-        "category": "Productivity",
+        "displayName": "Reactions Directory",
+        "shortDescription": "UGC reaction clips for ads",
+        "longDescription": "Reactions Directory is a library of short, vertical, UGC-style reaction clips for UGC ads, Facebook ads, Instagram Reels, TikTok and YouTube Shorts: people looking shocked, laughing, skeptical, confused and more, without on-screen text. The clips are AI-generated and already made.\n\nAsk for a reaction, a mood, a gesture, a length or a kind of hook. The plugin searches the library, shows matching clips, and returns private links to preview or download the ones you choose. It can also match clips to a hook line, plan UGC ad tests with different faces, storyboard a reaction-plus-demo ad, plan a TikTok slideshow from still frames, and check whether a use fits the clip licence.\n\nFor marketers, app makers, agencies and creators. You sign in with your existing reactions.directory account. The plugin searches and delivers a finished library: it does not generate or edit video, publish anything, or change your account. Preview, download and zip links are private and expire after 15 minutes.",
+        "developerName": "Reactions Directory",
+        "category": "Creativity",
         "capabilities": [
-          "Search reaction clips",
+          "Search UGC-style reaction clips",
           "Preview clips",
           "Get download links",
-          "Plan ad tests",
+          "Match clips to hooks",
+          "Plan ads, Instagram Reels and TikTok slideshows",
           "Check the clip licence"
         ],
         "websiteURL": "https://www.reactions.directory/",
@@ -41,9 +51,9 @@
         "privacyPolicyURL": "https://www.reactions.directory/privacy/",
         "termsOfServiceURL": "https://www.reactions.directory/terms/",
         "defaultPrompt": [
-          "Find five skeptical reactions under three seconds.",
-          "Plan an ad test with the same hook and three different faces.",
-          "Which reaction clips fit a \"you have been doing it wrong\" hook?"
+          "Find five skeptical reactions under three seconds for a UGC ad.",
+          "Which reaction clips fit an Instagram Reel with the hook \"you have been doing it wrong\"?",
+          "Plan a six-slide TikTok slideshow with a shocked face on the first slide."
         ],
         "brandColor": "#D6194F",
         "brandColorDark": "#FF3D71",
@@ -107,7 +117,7 @@
         "commerce_description": "The plugin sells nothing and processes no payments. People sign in to an existing reactions.directory account and use what their plan already includes."
       },
       "publication": {
-        "release_notes": "First release: search a library of finished reaction clips, preview them, get download and zip links, and eight skills for finding clips, planning ad tests, checking the licence and checking usage."
+        "release_notes": "First release: search a library of finished UGC-style reaction clips, preview them, get download and zip links, and nine skills for matching clips to hooks, planning ad tests and TikTok slideshows, checking the licence and checking usage."
       }
     }
   }

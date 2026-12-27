@@ -1,6 +1,6 @@
 ---
 name: three-face-ad-test
-description: Plan an ad test that keeps one hook and changes only the face, using three reactions.directory clips. Use when the user wants to test creatives, find which face or reaction works better, or refresh an ad that has stopped working.
+description: Plan a UGC ad creative test that keeps one hook and changes only the face, using three Reactions Directory clips. Use when the user wants to test ad creatives or hooks for Facebook ads, Instagram ads, TikTok ads or YouTube Shorts, compare faces or reactions, or refresh an ad that has stopped working.
 ---
 
 # Three-face ad test

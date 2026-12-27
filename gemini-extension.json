@@ -1,7 +1,7 @@
 {
   "name": "reactions-directory",
-  "version": "1.0.0",
-  "description": "Search a library of ready-made, AI-generated reaction clips (vertical, text-free) and get preview and download links, through the reactions.directory remote MCP server.",
+  "version": "1.1.0",
+  "description": "Search a library of ready-made, AI-generated UGC-style reaction clips for Facebook ads, Instagram Reels, TikTok and YouTube Shorts, and get preview and download links, through the Reactions Directory remote MCP server.",
   "mcpServers": {
     "reactions-directory": {
       "httpUrl": "https://www.reactions.directory/mcp"

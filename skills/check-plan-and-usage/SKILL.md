@@ -1,6 +1,6 @@
 ---
 name: check-plan-and-usage
-description: Report the user's reactions.directory plan status, today's downloads and previews, and what is left. Use when the user asks about their plan, limits, usage or remaining downloads, or before a large download.
+description: Report the user's Reactions Directory plan status, today's clip downloads and previews, and what is left. Use when the user asks about their plan, limits, usage or remaining downloads, or before a large download.
 ---
 
 # Check plan and usage
