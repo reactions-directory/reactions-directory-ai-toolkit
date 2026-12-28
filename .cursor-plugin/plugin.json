@@ -10,6 +10,7 @@
   "homepage": "https://www.reactions.directory/agents/",
   "repository": "https://github.com/reactions-directory/reactions-directory-ai-toolkit",
   "license": "MIT",
+  "logo": "assets/logo.png",
   "category": "productivity",
   "keywords": [
     "ugc",

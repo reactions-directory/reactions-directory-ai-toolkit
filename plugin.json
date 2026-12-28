@@ -56,7 +56,9 @@
           "Plan a six-slide TikTok slideshow with a shocked face on the first slide."
         ],
         "brandColor": "#D6194F",
-        "brandColorDark": "#FF3D71"
+        "brandColorDark": "#FF3D71",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
       },
       "onboardingSkill": "./skills/using-reactions-directory/SKILL.md",
       "review": {

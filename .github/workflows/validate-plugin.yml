@@ -1,7 +1,11 @@
 name: Validate plugin
 
 # One check for every app's manifest. It lives here and not in a script because the plugin itself holds only text,
-# JSON and one icon. Nothing is downloaded or installed.
+# JSON and images. Nothing is downloaded or installed.
+#
+# The second job keeps the `claude` branch, which Claude's plugin directory follows. It holds only the files Claude
+# uses, because that directory refuses a new plugin with other images, setup commands or names of settings files.
+# Never edit that branch by hand. See .github/RELEASING.md.
 
 on:
   push:
@@ -61,16 +65,8 @@ jobs:
           if (tc.positive?.length !== 5 || tc.negative?.length !== 3) err('plugin.json: needs five positive and three negative test cases');
           for (const c of tc.positive || []) for (const t of (c.tools_triggered || '').split(', ')) if (!TOOLS.includes(t)) err('test case "' + c.description + '": no tool ' + t);
           if (/test_credentials|reviewer_instructions|password/i.test(JSON.stringify(root))) err('plugin.json: reviewer access never goes in the package');
-          for (const p of [oa.onboardingSkill, cursor.mcpServers, claude.icon, 'LICENSE', 'README.md']) need(p, 'referenced file');
-
-          // Claude's directory refuses a new plugin with any image but the icon, and the icon too if other text names an image
-          const IMAGE = /\.(png|jpe?g|gif|webp|svg|ico|avif|bmp|woff2?|ttf|otf|eot)$/i, icon = (claude.icon || '').replace(/^\.\//, '');
-          for (const f of files) {
-            if (IMAGE.test(f)) { if (f !== icon) err('the only image allowed is the icon: ' + f); continue; }
-            const s = fs.readFileSync(f, 'utf8'), names = s.match(/[\w-]\.(png|jpe?g|gif|webp|svg|ico|avif|bmp|woff2?|ttf|otf|eot)\b/gi) || [];
-            if (names.length !== (f === '.claude-plugin/plugin.json' ? 1 : 0)) err(f + ': names an image file');
-          }
-          if (fs.existsSync(icon)) { const b = fs.readFileSync(icon); if (b.readUInt32BE(16) !== 512 || b.readUInt32BE(20) !== 512) err('the icon is not 512 px square'); }
+          for (const p of [ui.logo, ui.composerIcon, oa.onboardingSkill, cursor.logo, anti.logo, cursor.mcpServers, claude.icon, 'assets/icon.png', 'LICENSE', 'README.md']) need(p, 'referenced file');
+          for (const [f, px] of [['assets/logo.png', 512], ['assets/logo-400.png', 400], ['.claude-plugin/icon.png', 512]]) { need(f, 'icon'); if (!fs.existsSync(f)) continue; const b = fs.readFileSync(f); if (b.readUInt32BE(16) !== px || b.readUInt32BE(20) !== px) err(f + ' is not ' + px + ' px square'); }
 
           // skills
           const dirs = fs.readdirSync('skills', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -107,3 +103,56 @@ jobs:
           if (errors.length) { for (const e of new Set(errors)) console.error('ERROR ' + e); process.exit(1); }
           console.log('OK: version ' + root.version + ', ' + dirs.length + ' skills, ' + files.length + ' files');
           JS
+
+  claude-branch:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: claude-branch
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Rebuild the claude branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/claude-readme.md README.md
+          git add README.md
+          git ls-files | grep -vE '^(\.claude-plugin/(plugin\.json|icon\.png)|\.mcp\.json|README\.md|CHANGELOG\.md|LICENSE|skills/[^/]+/SKILL\.md)$' | xargs git rm -q --
+          node <<'JS'
+          // nothing may be left that Claude's directory refuses in a new plugin
+          const fs = require('fs'), cp = require('child_process'), errors = [];
+          const MANIFEST = '.claude-plugin/plugin.json', icon = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).icon.replace(/^\.\//, '');
+          const files = cp.execSync('git ls-files', { encoding: 'utf8' }).split('\n').filter(Boolean);
+          for (const f of [MANIFEST, icon, '.mcp.json', 'README.md', 'LICENSE']) if (!files.includes(f)) errors.push('missing: ' + f);
+          const REFUSED = {
+            'an image or font name': /[\w-]\.(png|jpe?g|gif|webp|svg|ico|avif|bmp|woff2?|ttf|otf|eot)\b/i,
+            'a settings, credentials or agent file name': /\.(json|ya?ml|toml|env|pem|npmrc|netrc)\b|\b(CLAUDE|AGENTS|GEMINI|SKILL)\.md\b|\.(claude|cursor|vscode|codeium|codex)\b/i,
+            'a command': /```|\b(npm|npx|pnpm|yarn|bun|pip3?|pipx|uvx?|brew|apt-get|curl|wget|bash|zsh|sudo|chmod|ssh)\b|\b(git clone|claude mcp|codex mcp|gemini extensions)\b|\/plugin\b|\/mcp auth\b/i,
+            'a command option': /(^|[\s`(])--[a-z]/im,
+            'a variable': /\$\{|\$[A-Za-z_]/,
+            'a hook name': /\b(SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop|PreCompact)\b/,
+            'a character code': /&#?\w+;/,
+          };
+          for (const f of files) {
+            if (f === icon) continue;
+            let s = fs.readFileSync(f, 'utf8');
+            if (f === MANIFEST) s = s.replace(/^ *"icon": .*\n/m, '');
+            for (const [what, re] of Object.entries(REFUSED)) { const m = re.exec(s); if (m) errors.push(f + ': ' + what + ' (' + m[0].trim() + ')'); }
+          }
+          const readme = fs.readFileSync('README.md', 'utf8');
+          for (const f of files) { const m = /^skills\/([^/]+)\//.exec(f); if (m && !readme.includes('| ' + m[1] + ' |')) errors.push('.github/claude-readme.md does not list ' + m[1]); }
+          if (errors.length) { for (const e of errors) console.error('ERROR ' + e); process.exit(1); }
+          JS
+          git add -A
+          tree=$(git write-tree)
+          if [ "$tree" = "$(git rev-parse 'origin/claude^{tree}')" ]; then echo 'claude is up to date'; exit 0; fi
+          export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          commit=$(git commit-tree "$tree" -p origin/claude -m "$(git log -1 --format=%s)")
+          git push origin "$commit:refs/heads/claude"
