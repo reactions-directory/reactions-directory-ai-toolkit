@@ -1,7 +1,7 @@
 name: Validate plugin
 
 # One check for every app's manifest. It lives here and not in a script because the plugin itself holds only text,
-# JSON and images. Nothing is downloaded or installed.
+# JSON and one icon. Nothing is downloaded or installed.
 
 on:
   push:
@@ -61,8 +61,16 @@ jobs:
           if (tc.positive?.length !== 5 || tc.negative?.length !== 3) err('plugin.json: needs five positive and three negative test cases');
           for (const c of tc.positive || []) for (const t of (c.tools_triggered || '').split(', ')) if (!TOOLS.includes(t)) err('test case "' + c.description + '": no tool ' + t);
           if (/test_credentials|reviewer_instructions|password/i.test(JSON.stringify(root))) err('plugin.json: reviewer access never goes in the package');
-          for (const p of [ui.logo, ui.composerIcon, oa.onboardingSkill, cursor.logo, anti.logo, cursor.mcpServers, 'assets/icon.png', '.claude-plugin/icon.png', 'LICENSE', 'README.md']) need(p, 'referenced file');
-          for (const [f, px] of [['assets/logo.png', 512], ['assets/logo-400.png', 400], ['.claude-plugin/icon.png', 512]]) { need(f, 'icon'); if (!fs.existsSync(f)) continue; const b = fs.readFileSync(f); if (b.readUInt32BE(16) !== px || b.readUInt32BE(20) !== px) err(f + ' is not ' + px + ' px square'); }
+          for (const p of [oa.onboardingSkill, cursor.mcpServers, claude.icon, 'LICENSE', 'README.md']) need(p, 'referenced file');
+
+          // Claude's directory refuses a new plugin with any image but the icon, and the icon too if other text names an image
+          const IMAGE = /\.(png|jpe?g|gif|webp|svg|ico|avif|bmp|woff2?|ttf|otf|eot)$/i, icon = (claude.icon || '').replace(/^\.\//, '');
+          for (const f of files) {
+            if (IMAGE.test(f)) { if (f !== icon) err('the only image allowed is the icon: ' + f); continue; }
+            const s = fs.readFileSync(f, 'utf8'), names = s.match(/[\w-]\.(png|jpe?g|gif|webp|svg|ico|avif|bmp|woff2?|ttf|otf|eot)\b/gi) || [];
+            if (names.length !== (f === '.claude-plugin/plugin.json' ? 1 : 0)) err(f + ': names an image file');
+          }
+          if (fs.existsSync(icon)) { const b = fs.readFileSync(icon); if (b.readUInt32BE(16) !== 512 || b.readUInt32BE(20) !== 512) err('the icon is not 512 px square'); }
 
           // skills
           const dirs = fs.readdirSync('skills', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);

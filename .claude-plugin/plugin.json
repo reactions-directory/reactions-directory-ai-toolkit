@@ -8,6 +8,7 @@
     "email": "support@reactions.directory",
     "url": "https://www.reactions.directory"
   },
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://www.reactions.directory/",
   "documentationUrl": "https://www.reactions.directory/agents/",
   "privacyPolicyUrl": "https://www.reactions.directory/privacy/",
